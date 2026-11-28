@@ -2,24 +2,26 @@ package com.xpdrops;
 
 import com.google.common.collect.ImmutableSet;
 import com.xpdrops.predictedhit.TargetActor;
+import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.Actor;
 import net.runelite.api.Client;
 import net.runelite.api.EquipmentInventorySlot;
 import net.runelite.api.Item;
 import net.runelite.api.ItemContainer;
 import net.runelite.api.Player;
+import net.runelite.api.Skill;
 import net.runelite.api.WorldView;
 import net.runelite.api.events.GameTick;
-import net.runelite.api.events.InteractingChanged;
+import net.runelite.api.events.MenuOptionClicked;
 import net.runelite.api.gameval.InventoryID;
 import net.runelite.api.gameval.ItemID;
 import net.runelite.api.gameval.NpcID;
-import net.runelite.api.Skill;
 import net.runelite.client.game.ItemVariationMapping;
 
 import javax.annotation.Nullable;
 import javax.inject.Inject;
 
+@Slf4j
 public class TargetingActor
 {
 	// When attacking these bosses and or using these weapons we should fall back to last targeted
@@ -36,18 +38,14 @@ public class TargetingActor
 		this.client = client;
 	}
 
-	public void onInteractingChanged(InteractingChanged event)
+	// Track last clicked actor
+	public void onMenuOptionClicked(MenuOptionClicked event)
 	{
-		if (event.getSource() != client.getLocalPlayer())
+		if (event.getMenuEntry() == null || event.getMenuEntry().getActor() == null)
 		{
 			return;
 		}
-
-		if (event.getTarget() != null)
-		{
-			Actor actor = event.getTarget();
-			lastInteractingTarget = TargetActor.fromActor(actor);
-		}
+		lastInteractingTarget = TargetActor.fromActor(event.getMenuEntry().getActor());
 	}
 
 	// Clear the last targeted if no longer in scene

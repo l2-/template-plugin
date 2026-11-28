@@ -28,6 +28,7 @@ import net.runelite.api.events.FakeXpDrop;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.GameTick;
 import net.runelite.api.events.InteractingChanged;
+import net.runelite.api.events.MenuOptionClicked;
 import net.runelite.api.events.ScriptPostFired;
 import net.runelite.api.events.ScriptPreFired;
 import net.runelite.api.events.StatChanged;
@@ -475,9 +476,9 @@ public class CustomizableXpDropsPlugin extends Plugin
 	}
 
 	@Subscribe
-	public void onInteractingChanged(InteractingChanged event)
+	public void onMenuOptionClicked(MenuOptionClicked event)
 	{
-		targetingActor.onInteractingChanged(event);
+		targetingActor.onMenuOptionClicked(event);
 	}
 
 	@Subscribe
